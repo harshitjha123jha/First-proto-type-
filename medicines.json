@@ -1,0 +1,189 @@
+[
+  {
+    "generic": "Paracetamol",
+    "aliases": [
+      "Dolo",
+      "Crocin",
+      "Calpol",
+      "Paracip"
+    ],
+    "uses": {
+      "en": "Fever and mild to moderate pain.",
+      "hi": "बुखार और हल्के से मध्यम दर्द।",
+      "mr": "ताप आणि सौम्य ते मध्यम वेदना."
+    },
+    "dose": {
+      "en": "Adults: 500–1000 mg every 4–6 hours as needed. Do not exceed the daily limit your doctor advises (generally not more than 3–4 g/day). Child dose depends on weight – ask a doctor.",
+      "hi": "वयस्क: ज़रूरत पड़ने पर हर 4–6 घंटे में 500–1000 mg। डॉक्टर द्वारा बताई दैनिक सीमा से ज़्यादा न लें (आमतौर पर 3–4 ग्राम/दिन से अधिक नहीं)। बच्चों की खुराक वज़न पर निर्भर है – डॉक्टर से पूछें।",
+      "mr": "प्रौढ: गरजेनुसार दर 4–6 तासांनी 500–1000 mg. डॉक्टरांनी सांगितलेली दैनिक मर्यादा ओलांडू नका (साधारणतः 3–4 ग्रॅम/दिवसापेक्षा जास्त नाही). मुलांची मात्रा वजनावर अवलंबून – डॉक्टरांना विचारा."
+    },
+    "when": {
+      "en": "When you have fever or pain; can be taken with or without food.",
+      "hi": "बुखार या दर्द होने पर; खाने के साथ या बिना, दोनों तरह ले सकते हैं।",
+      "mr": "ताप किंवा वेदना असताना; जेवणासोबत किंवा रिकाम्या पोटी घेता येते."
+    },
+    "avoid": {
+      "en": "Liver disease, heavy alcohol use, allergy to paracetamol. Do not combine with other paracetamol-containing products (cold/flu medicines).",
+      "hi": "लिवर रोग, ज़्यादा शराब, पैरासिटामोल से एलर्जी। पैरासिटामोल वाली अन्य दवाओं (सर्दी-ज़ुकाम की दवा) के साथ न लें।",
+      "mr": "यकृताचे आजार, जास्त मद्यपान, पॅरासिटामॉलची अ‍ॅलर्जी. पॅरासिटामॉल असलेल्या इतर औषधांसोबत (सर्दी-फ्लूची औषधे) घेऊ नका."
+    },
+    "side": {
+      "en": "Rare at normal doses: rash, nausea. Overdose can severely damage the liver – seek emergency help.",
+      "hi": "सामान्य खुराक में कम: रैश, मितली। ओवरडोज़ से लिवर को गंभीर नुकसान – तुरंत इमरजेंसी मदद लें।",
+      "mr": "सामान्य मात्रेत क्वचित: पुरळ, मळमळ. ओव्हरडोजमुळे यकृताला गंभीर इजा – तातडीने मदत घ्या."
+    },
+    "price": {
+      "brand": "≈ ₹15–35 / 10 tabs",
+      "generic": "≈ ₹5–12 / 10 tabs (verify)"
+    }
+  },
+  {
+    "generic": "Metformin",
+    "aliases": [
+      "Glycomet",
+      "Glucophage",
+      "Obimet"
+    ],
+    "uses": {
+      "en": "Type 2 diabetes (blood sugar control).",
+      "hi": "टाइप 2 डायबिटीज़ (ब्लड शुगर कंट्रोल)।",
+      "mr": "टाइप 2 मधुमेह (रक्तशर्करा नियंत्रण)."
+    },
+    "dose": {
+      "en": "Usually started at 500 mg once or twice daily and adjusted by the doctor. Only as prescribed.",
+      "hi": "आमतौर पर 500 mg दिन में एक या दो बार से शुरू, डॉक्टर बदलते हैं। केवल पर्चे के अनुसार लें।",
+      "mr": "साधारणतः 500 mg दिवसातून एक किंवा दोनदा सुरू, डॉक्टर बदल करतात. फक्त प्रिस्क्रिप्शननुसार घ्या."
+    },
+    "when": {
+      "en": "With or right after meals to reduce stomach upset.",
+      "hi": "पेट की परेशानी कम करने के लिए खाने के साथ या तुरंत बाद।",
+      "mr": "पोटाचा त्रास कमी करण्यासाठी जेवणासोबत किंवा लगेच नंतर."
+    },
+    "avoid": {
+      "en": "Severe kidney or liver disease, before contrast scans/surgery (tell your doctor), heavy alcohol use.",
+      "hi": "गंभीर किडनी/लिवर रोग, कॉन्ट्रास्ट स्कैन/सर्जरी से पहले (डॉक्टर को बताएँ), ज़्यादा शराब।",
+      "mr": "गंभीर किडनी/यकृत आजार, कॉन्ट्रास्ट स्कॅन/शस्त्रक्रियेपूर्वी (डॉक्टरांना सांगा), जास्त मद्यपान."
+    },
+    "side": {
+      "en": "Nausea, loose motions, metallic taste. Rarely lactic acidosis – seek urgent care if breathing trouble, severe weakness or muscle pain.",
+      "hi": "मितली, दस्त, मुँह में धातु जैसा स्वाद। दुर्लभ: लैक्टिक एसिडोसिस – साँस में तकलीफ़, अत्यधिक कमज़ोरी या मांसपेशियों में दर्द हो तो तुरंत इलाज लें।",
+      "mr": "मळमळ, जुलाब, तोंडाला धातूची चव. क्वचित लॅक्टिक अ‍ॅसिडोसिस – श्वास घेण्यास त्रास, अति अशक्तपणा किंवा स्नायूदुखी असल्यास त्वरित उपचार घ्या."
+    },
+    "price": {
+      "brand": "≈ ₹20–45 / 10 tabs",
+      "generic": "≈ ₹5–15 / 10 tabs (verify)"
+    }
+  },
+  {
+    "generic": "Amoxicillin",
+    "aliases": [
+      "Mox",
+      "Novamox",
+      "Amoxil"
+    ],
+    "uses": {
+      "en": "Bacterial infections (ear, throat, chest, urinary). Not for viral cold/flu.",
+      "hi": "बैक्टीरियल संक्रमण (कान, गला, छाती, मूत्र)। वायरल सर्दी-फ्लू के लिए नहीं।",
+      "mr": "जिवाणू संसर्ग (कान, घसा, छाती, मूत्र). विषाणूजन्य सर्दी-फ्लूसाठी नाही."
+    },
+    "dose": {
+      "en": "Commonly 250–500 mg every 8 hours. Dose and duration set by the doctor. Prescription medicine.",
+      "hi": "आमतौर पर हर 8 घंटे में 250–500 mg। खुराक और अवधि डॉक्टर तय करते हैं। पर्चे वाली दवा।",
+      "mr": "साधारणतः दर 8 तासांनी 250–500 mg. मात्रा व कालावधी डॉक्टर ठरवतात. प्रिस्क्रिप्शनचे औषध."
+    },
+    "when": {
+      "en": "At equal intervals, with or without food. Finish the full course even if you feel better.",
+      "hi": "बराबर अंतराल पर, खाने के साथ या बिना। ठीक महसूस होने पर भी पूरा कोर्स करें।",
+      "mr": "समान अंतराने, जेवणासोबत किंवा रिकाम्या पोटी. बरे वाटले तरी पूर्ण कोर्स करा."
+    },
+    "avoid": {
+      "en": "Penicillin allergy. Tell your doctor about kidney problems or past severe rash.",
+      "hi": "पेनिसिलिन एलर्जी। किडनी की समस्या या पहले गंभीर रैश हुआ हो तो डॉक्टर को बताएँ।",
+      "mr": "पेनिसिलिन अ‍ॅलर्जी. किडनीचा त्रास किंवा पूर्वी गंभीर पुरळ आल्यास डॉक्टरांना सांगा."
+    },
+    "side": {
+      "en": "Diarrhoea, nausea, rash. Swelling of face/lips or breathing difficulty = emergency (allergy).",
+      "hi": "दस्त, मितली, रैश। चेहरे/होंठ में सूजन या साँस में दिक्कत = इमरजेंसी (एलर्जी)।",
+      "mr": "जुलाब, मळमळ, पुरळ. चेहरा/ओठांवर सूज किंवा श्वासास त्रास = आणीबाणी (अ‍ॅलर्जी)."
+    },
+    "price": {
+      "brand": "≈ ₹60–120 / 10 caps",
+      "generic": "≈ ₹25–50 / 10 caps (verify)"
+    }
+  },
+  {
+    "generic": "Cetirizine",
+    "aliases": [
+      "Cetzine",
+      "Okacet",
+      "Alerid"
+    ],
+    "uses": {
+      "en": "Allergy: sneezing, runny nose, itching, hives.",
+      "hi": "एलर्जी: छींक, बहती नाक, खुजली, पित्ती।",
+      "mr": "अ‍ॅलर्जी: शिंका, नाक गळणे, खाज, अंगावर पित्त."
+    },
+    "dose": {
+      "en": "Adults: 10 mg once daily. Children: dose by age/weight – ask a doctor.",
+      "hi": "वयस्क: 10 mg दिन में एक बार। बच्चे: उम्र/वज़न के अनुसार – डॉक्टर से पूछें।",
+      "mr": "प्रौढ: 10 mg दिवसातून एकदा. मुले: वय/वजनानुसार – डॉक्टरांना विचारा."
+    },
+    "when": {
+      "en": "Preferably at bedtime because it can cause drowsiness.",
+      "hi": "बेहतर है रात को सोते समय, क्योंकि नींद आ सकती है।",
+      "mr": "शक्यतो रात्री झोपताना, कारण झोप येऊ शकते."
+    },
+    "avoid": {
+      "en": "Avoid driving/machinery if drowsy; avoid alcohol. Caution in kidney disease and pregnancy – consult a doctor.",
+      "hi": "नींद आए तो ड्राइविंग/मशीन से बचें; शराब न लें। किडनी रोग व गर्भावस्था में सावधानी – डॉक्टर से पूछें।",
+      "mr": "झोप आल्यास वाहन/यंत्रे टाळा; मद्य टाळा. किडनी आजार व गर्भावस्थेत सावधगिरी – डॉक्टरांचा सल्ला घ्या."
+    },
+    "side": {
+      "en": "Drowsiness, dry mouth, headache.",
+      "hi": "नींद, मुँह सूखना, सिरदर्द।",
+      "mr": "झोप, तोंड कोरडे पडणे, डोकेदुखी."
+    },
+    "price": {
+      "brand": "≈ ₹15–30 / 10 tabs",
+      "generic": "≈ ₹3–8 / 10 tabs (verify)"
+    }
+  },
+  {
+    "generic": "Pantoprazole",
+    "aliases": [
+      "Pan",
+      "Pantop",
+      "Pan-D",
+      "Pantocid"
+    ],
+    "uses": {
+      "en": "Acidity, heartburn, acid reflux, stomach ulcer.",
+      "hi": "एसिडिटी, सीने में जलन, एसिड रिफ्लक्स, पेट का अल्सर।",
+      "mr": "आम्लपित्त, छातीत जळजळ, ॲसिड रिफ्लक्स, पोटाचा अल्सर."
+    },
+    "dose": {
+      "en": "Commonly 40 mg once daily. Duration as per doctor; avoid long-term use without advice.",
+      "hi": "आमतौर पर 40 mg दिन में एक बार। अवधि डॉक्टर के अनुसार; बिना सलाह लंबे समय तक न लें।",
+      "mr": "साधारणतः 40 mg दिवसातून एकदा. कालावधी डॉक्टरांनुसार; सल्ल्याशिवाय दीर्घकाळ घेऊ नका."
+    },
+    "when": {
+      "en": "Empty stomach, 30–60 minutes before breakfast. Swallow whole.",
+      "hi": "खाली पेट, नाश्ते से 30–60 मिनट पहले। साबुत निगलें।",
+      "mr": "रिकाम्या पोटी, नाश्त्याआधी 30–60 मिनिटे. संपूर्ण गिळा."
+    },
+    "avoid": {
+      "en": "Allergy to PPIs. Tell your doctor about liver disease or if taking HIV/other interacting medicines.",
+      "hi": "PPI दवाओं से एलर्जी। लिवर रोग हो या HIV/अन्य इंटरैक्टिंग दवाएँ चल रही हों तो डॉक्टर को बताएँ।",
+      "mr": "PPI औषधांची अ‍ॅलर्जी. यकृत आजार असल्यास किंवा HIV/इतर परस्परक्रिया करणारी औषधे चालू असल्यास डॉक्टरांना सांगा."
+    },
+    "side": {
+      "en": "Headache, diarrhoea, gas. Long-term use may lower magnesium, B12 and affect bones.",
+      "hi": "सिरदर्द, दस्त, गैस। लंबे उपयोग से मैग्नीशियम, B12 कम हो सकता है और हड्डियों पर असर।",
+      "mr": "डोकेदुखी, जुलाब, गॅस. दीर्घकाळ वापराने मॅग्नेशियम, B12 कमी होऊ शकते व हाडांवर परिणाम."
+    },
+    "price": {
+      "brand": "≈ ₹80–150 / 10 tabs",
+      "generic": "≈ ₹10–25 / 10 tabs (verify)"
+    }
+  }
+]

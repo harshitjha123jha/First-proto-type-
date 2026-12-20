@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MediSaathi</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root{--g:#0f766e;--bg:#f2f7f6;--card:#e6f2f0;--ink:#0f172a;--mut:#475569}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:16px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:10;border-bottom:1px solid #dde}
+  h1{margin:0;font-size:1.3rem}
+  select,button,input,textarea{font:inherit}
+  select{padding:6px 8px;border-radius:8px;border:1px solid #bbb}
+  nav{display:flex;overflow-x:auto;gap:6px;padding:10px;background:#fff}
+  nav button{white-space:nowrap;border:0;border-radius:20px;padding:8px 14px;background:var(--card);cursor:pointer}
+  nav button.on{background:var(--g);color:#fff}
+  main{padding:14px;max-width:760px;margin:auto}
+  section{display:none}section.on{display:block}
+  .card{background:#fff;border:1px solid #d3e3e0;border-radius:14px;padding:14px;margin:10px 0}
+  .btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}
+  .btn.alt{background:#e2e8f0;color:var(--ink)}
+  input[type=text],textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:10px}
+  .w{display:inline-block;padding:2px 6px;margin:2px;border-radius:6px;font-size:.9rem}
+  .hi{background:#bbf7d0}.mid{background:#fef08a}.lo{background:#fecaca}
+  .row b{color:var(--g)}
+  .chat{height:55vh;overflow-y:auto;background:#fff;border:1px solid #d3e3e0;border-radius:14px;padding:10px}
+  .m{margin:6px 0;padding:8px 12px;border-radius:12px;max-width:85%;white-space:pre-wrap}
+  .u{background:var(--g);color:#fff;margin-left:auto}.a{background:var(--card)}
+  #map{height:340px;border-radius:14px;margin-top:8px}
+  .warn{background:#fff7ed;border:1px solid #fdba74}
+  footer{text-align:center;color:var(--mut);font-size:.8rem;padding:16px}
+  img.prev{max-width:100%;border-radius:10px;margin-top:8px}
+  progress{width:100%}
+</style>
+</head>
+<body>
+<header>
+  <h1>💊 MediSaathi</h1>
+  <select id="lang">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="mr">मराठी</option>
+  </select>
+</header>
+<nav id="tabs"></nav>
+<main>
+  <div class="card warn" id="notice"></div>
+
+  <section id="scan">
+    <div class="card">
+      <p id="scanHelp"></p>
+      <select id="ocrLang">
+        <option value="eng">English</option>
+        <option value="eng+hin">English + हिन्दी</option>
+        <option value="eng+mar">English + मराठी</option>
+      </select>
+      <input type="file" id="file" accept="image/*" capture="environment" />
+      <img id="prev" class="prev" hidden />
+      <p><button class="btn" id="runOcr"></button></p>
+      <progress id="prog" value="0" max="100" hidden></progress>
+    </div>
+    <div class="card" id="ocrBox" hidden>
+      <h3 id="tConf"></h3>
+      <p id="legend"></p>
+      <div id="words"></div>
+    </div>
+    <div id="scanResults"></div>
+  </section>
+
+  <section id="search">
+    <div class="card">
+      <input type="text" id="q" />
+      <p><button class="btn" id="goSearch"></button></p>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
+  <section id="chat">
+    <div class="chat" id="chatLog"></div>
+    <p style="display:flex;gap:6px">
+      <input type="text" id="chatIn" />
+      <button class="btn" id="send"></button>
+    </p>
+  </section>
+
+  <section id="locator">
+    <div class="card">
+      <p id="locHelp"></p>
+      <button class="btn" id="findJA"></button>
+      <a class="btn alt" id="officialLoc" target="_blank" rel="noopener"
+         href="https://janaushadhi.gov.in/KendraDetails.aspx" style="text-decoration:none;display:inline-block"></a>
+      <div id="map"></div>
+      <div id="kList"></div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="card" id="helpBox"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+/* ---------- i18n ---------- */
+const T = {
+ en:{tabs:{scan:"Scan",search:"Search",chat:"AI Chat",locator:"Jan Aushadhi",help:"Helplines"},
+  notice:"Medicine information is educational. Always consult a qualified healthcare professional before starting or changing medication.",
+  scanHelp:"Take a clear photo of the medicine strip/box or prescription.",run:"Scan & Read",search:"Search",
+  ph:"Medicine name (e.g. Paracetamol, Dolo)",conf:"Text confidence",
+  legend:"🟢 sure (80%+)  🟡 check (60–79%)  🔴 unsure (<60%) – verify red words manually!",
+  uses:"Uses",dose:"Dose",when:"When to take",avoid:"Do NOT take if / Avoid",side:"Side effects",price:"Price (indicative)",
+  brand:"Brand",generic:"Generic",notFound:"Not found in local database. Ask the AI chat.",askAI:"Ask AI about this",
+  match:"Match confidence",chatPh:"Ask about a medicine…",send:"Send",
+  locHelp:"Find Pradhan Mantri Bhartiya Janaushadhi Kendras near you.",find:"Find near me",official:"Official locator",
+  none:"No kendra found nearby in map data. Use the official locator.",thinking:"Thinking…",
+  err:"AI server not reachable. Check deployment / API key.",
+  helpHtml:`<h3>Helplines (India)</h3><ul>
+  <li>Emergency: <b>112</b></li><li>Ambulance: <b>108</b></li>
+  <li>Tele-MANAS (mental health): <b>14416</b></li>
+  <li>Ayushman Bharat (PM-JAY): <b>14555</b></li>
+  <li>Jan Aushadhi (PMBJP): <b>1800-180-8080</b></li>
+  <li>Poison information (AIIMS): <b>1800-116-117</b></li></ul>
+  <p>Verify numbers on official sites before relying on them.</p>
+  <h3>Government schemes</h3><ul><li>Ayushman Bharat PM-JAY</li><li>PM Bhartiya Janaushadhi Pariyojana</li></ul>`,
+  foot:"For information only. AI responses may include mistakes. Not a substitute for a doctor.",sys:"English"},
+ hi:{tabs:{scan:"स्कैन",search:"खोजें",chat:"AI चैट",locator:"जन औषधि",help:"हेल्पलाइन"},
+  notice:"दवा की जानकारी केवल शैक्षिक है। दवा शुरू या बदलने से पहले हमेशा योग्य डॉक्टर से सलाह लें।",
+  scanHelp:"दवा की स्ट्रिप/डिब्बे या पर्चे की साफ़ फोटो लें।",run:"स्कैन करें",search:"खोजें",
+  ph:"दवा का नाम (जैसे पैरासिटामोल, डोलो)",conf:"टेक्स्ट कॉन्फिडेंस",
+  legend:"🟢 पक्का (80%+)  🟡 जाँचें (60–79%)  🔴 अनिश्चित (<60%) – लाल शब्द खुद जाँचें!",
+  uses:"उपयोग",dose:"खुराक",when:"कब लें",avoid:"कब न लें / परहेज़",side:"साइड इफेक्ट",price:"कीमत (अनुमानित)",
+  brand:"ब्रांड",generic:"जेनेरिक",notFound:"लोकल डेटाबेस में नहीं मिला। AI चैट से पूछें।",askAI:"AI से पूछें",
+  match:"मिलान भरोसा",chatPh:"दवा के बारे में पूछें…",send:"भेजें",
+  locHelp:"अपने पास के प्रधानमंत्री भारतीय जनऔषधि केंद्र खोजें।",find:"मेरे पास खोजें",official:"आधिकारिक लोकेटर",
+  none:"मैप डेटा में पास में केंद्र नहीं मिला। आधिकारिक लोकेटर देखें।",thinking:"सोच रहा हूँ…",
+  err:"AI सर्वर नहीं मिला। डिप्लॉयमेंट / API key जाँचें।",
+  helpHtml:`<h3>हेल्पलाइन (भारत)</h3><ul>
+  <li>आपातकाल: <b>112</b></li><li>एम्बुलेंस: <b>108</b></li>
+  <li>टेली-मानस (मानसिक स्वास्थ्य): <b>14416</b></li>
+  <li>आयुष्मान भारत (PM-JAY): <b>14555</b></li>
+  <li>जन औषधि (PMBJP): <b>1800-180-8080</b></li>
+  <li>ज़हर सूचना (AIIMS): <b>1800-116-117</b></li></ul>
+  <p>भरोसा करने से पहले नंबर आधिकारिक साइट पर जाँच लें।</p>
+  <h3>सरकारी योजनाएँ</h3><ul><li>आयुष्मान भारत PM-JAY</li><li>प्रधानमंत्री भारतीय जनऔषधि परियोजना</li></ul>`,
+  foot:"केवल जानकारी के लिए। AI से गलती हो सकती है। डॉक्टर का विकल्प नहीं।",sys:"Hindi (Devanagari)"},
+ mr:{tabs:{scan:"स्कॅन",search:"शोधा",chat:"AI चॅट",locator:"जन औषधी",help:"हेल्पलाइन"},
+  notice:"औषधांची माहिती केवळ शैक्षणिक आहे. औषध सुरू करण्यापूर्वी किंवा बदलण्यापूर्वी नेहमी पात्र डॉक्टरांचा सल्ला घ्या.",
+  scanHelp:"औषधाची स्ट्रिप/बॉक्स किंवा प्रिस्क्रिप्शनचा स्पष्ट फोटो घ्या.",run:"स्कॅन करा",search:"शोधा",
+  ph:"औषधाचे नाव (उदा. पॅरासिटामॉल, डोलो)",conf:"मजकूर कॉन्फिडन्स",
+  legend:"🟢 खात्री (80%+)  🟡 तपासा (60–79%)  🔴 अनिश्चित (<60%) – लाल शब्द स्वतः तपासा!",
+  uses:"उपयोग",dose:"मात्रा",when:"कधी घ्यावे",avoid:"कधी घेऊ नये / टाळा",side:"दुष्परिणाम",price:"किंमत (अंदाजे)",
+  brand:"ब्रँड",generic:"जेनेरिक",notFound:"स्थानिक डेटाबेसमध्ये सापडले नाही. AI चॅटला विचारा.",askAI:"AI ला विचारा",
+  match:"जुळणी विश्वास",chatPh:"औषधाबद्दल विचारा…",send:"पाठवा",
+  locHelp:"तुमच्या जवळची प्रधानमंत्री भारतीय जनऔषधी केंद्रे शोधा.",find:"माझ्या जवळ शोधा",official:"अधिकृत लोकेटर",
+  none:"नकाशा डेटामध्ये जवळ केंद्र सापडले नाही. अधिकृत लोकेटर वापरा.",thinking:"विचार करत आहे…",
+  err:"AI सर्व्हर मिळाला नाही. डिप्लॉयमेंट / API key तपासा.",
+  helpHtml:`<h3>हेल्पलाइन (भारत)</h3><ul>
+  <li>आणीबाणी: <b>112</b></li><li>रुग्णवाहिका: <b>108</b></li>
+  <li>टेली-मानस (मानसिक आरोग्य): <b>14416</b></li>
+  <li>आयुष्मान भारत (PM-JAY): <b>14555</b></li>
+  <li>जन औषधी (PMBJP): <b>1800-180-8080</b></li>
+  <li>विष माहिती (AIIMS): <b>1800-116-117</b></li></ul>
+  <p>विश्वास ठेवण्यापूर्वी क्रमांक अधिकृत साइटवर तपासा.</p>
+  <h3>सरकारी योजना</h3><ul><li>आयुष्मान भारत PM-JAY</li><li>प्रधानमंत्री भारतीय जनऔषधी परियोजना</li></ul>`,
+  foot:"फक्त माहितीसाठी. AI कडून चूक होऊ शकते. डॉक्टरांचा पर्याय नाही.",sys:"Marathi (Devanagari)"}
+};
+let L = localStorage.lang || "en", DB = [], chat = [], lastOcrText = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"}[c]));
+
+function applyLang(){
+  const t = T[L]; document.documentElement.lang = L; $("lang").value = L; localStorage.lang = L;
+  $("tabs").innerHTML = Object.keys(t.tabs).map(k=>`<button data-t="${k}">${t.tabs[k]}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+  $("notice").textContent = t.notice; $("scanHelp").textContent = t.scanHelp; $("runOcr").textContent = t.run;
+  $("goSearch").textContent = t.search; $("q").placeholder = t.ph; $("legend").textContent = t.legend;
+  $("tConf").textContent = t.conf; $("chatIn").placeholder = t.chatPh; $("send").textContent = t.send;
+  $("locHelp").textContent = t.locHelp; $("findJA").textContent = t.find; $("officialLoc").textContent = t.official;
+  $("helpBox").innerHTML = t.helpHtml; $("foot").textContent = t.foot;
+  if(!document.querySelector("nav button.on")) showTab("scan"); else showTab(document.querySelector("nav button.on")?.dataset.t || "scan");
+}
+function showTab(k){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on", s.id===k));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.t===k));
+  if(k==="locator") setTimeout(()=>map && map.invalidateSize(), 200);
+}
+$("lang").onchange = e => { L = e.target.value; applyLang(); };
+
+/* ---------- Medicine DB + fuzzy match ---------- */
+fetch("medicines.json").then(r=>r.json()).then(d=>DB=d);
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];}for(let j=0;j<=b.length;j++)m[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return m[a.length][b.length];}
+function findMed(token){
+  token = token.toLowerCase().replace(/[^a-zऀ-ॿ]/g,""); if(token.length<3) return null;
+  let best=null,score=0;
+  for(const med of DB){
+    for(const n of [med.generic, ...med.aliases]){
+      const nn=n.toLowerCase(); const d=lev(token,nn); const s=1-d/Math.max(token.length,nn.length);
+      if(s>score){score=s;best=med;}
+    }
+  }
+  return score>=0.75 ? {med:best,score} : null;
+}
+function medCard(med, score){
+  const t=T[L];
+  return `<div class="card"><h3>💊 ${esc(med.generic)} <small>(${esc(med.aliases.join(", "))})</small></h3>
+  ${score!=null?`<p>${t.match}: <b>${Math.round(score*100)}%</b> ${score<.85?"🟡":"🟢"}</p>`:""}
+  <p class="row"><b>${t.uses}:</b> ${esc(med.uses[L])}</p>
+  <p class="row"><b>${t.dose}:</b> ${esc(med.dose[L])}</p>
+  <p class="row"><b>${t.when}:</b> ${esc(med.when[L])}</p>
+  <p class="row"><b>${t.avoid}:</b> ${esc(med.avoid[L])}</p>
+  <p class="row"><b>${t.side}:</b> ${esc(med.side[L])}</p>
+  <p class="row"><b>${t.price}:</b> ${t.brand} ${esc(med.price.brand)} | ${t.generic} (Jan Aushadhi) ${esc(med.price.generic)}</p>
+  <button class="btn alt" onclick="askAbout('${esc(med.generic)}')">${t.askAI}</button></div>`;
+}
+$("goSearch").onclick = () => {
+  const r = findMed($("q").value.trim());
+  $("searchResults").innerHTML = r ? medCard(r.med, r.score) : `<div class="card">${T[L].notFound}</div>`;
+};
+window.askAbout = name => { showTab("chat"); $("chatIn").value = name; sendChat(); };
+
+/* ---------- OCR with confidence flags ---------- */
+$("file").onchange = e => { const f=e.target.files[0]; if(!f)return; $("prev").src=URL.createObjectURL(f); $("prev").hidden=false; };
+$("runOcr").onclick = async () => {
+  const f = $("file").files[0]; if(!f) return;
+  $("prog").hidden=false; $("prog").value=0;
+  try{
+    const res = await Tesseract.recognize(f, $("ocrLang").value, {
+      logger: m => { if(m.status==="recognizing text") $("prog").value = Math.round(m.progress*100); }
+    });
+    $("ocrBox").hidden=false; const box=$("words"); box.innerHTML="";
+    const words = res.data.words || [];
+    words.forEach(w=>{
+      if(!w.text.trim()) return;
+      const s=document.createElement("span");
+      s.className="w "+(w.confidence>=80?"hi":w.confidence>=60?"mid":"lo");
+      s.textContent=w.text; s.title=Math.round(w.confidence)+"%"; box.appendChild(s);
+    });
+    let out="", seen=new Set();
+    words.forEach(w=>{
+      const r=findMed(w.text);
+      if(r && !seen.has(r.med.generic)){ seen.add(r.med.generic); out+=medCard(r.med, (r.score*Math.min(1,w.confidence/100+0.15))); }
+    });
+    $("scanResults").innerHTML = out || `<div class="card">${T[L].notFound}</div>`;
+    lastOcrText = res.data.text;
+  }catch(err){ $("scanResults").innerHTML=`<div class="card">OCR error: ${esc(err.message)}</div>`; }
+  $("prog").hidden=true;
+};
+
+/* ---------- AI chat ---------- */
+function bubble(txt,cls){const d=document.createElement("div");d.className="m "+cls;d.textContent=txt;$("chatLog").appendChild(d);$("chatLog").scrollTop=1e9;return d;}
+async function sendChat(){
+  const txt=$("chatIn").value.trim(); if(!txt) return; $("chatIn").value="";
+  bubble(txt,"u"); chat.push({role:"user",content:txt});
+  const wait=bubble(T[L].thinking,"a");
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:chat.slice(-12),lang:T[L].sys})});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||"error");
+    wait.textContent=j.reply; chat.push({role:"assistant",content:j.reply});
+  }catch(e){ wait.textContent=T[L].err; chat.pop(); }
+}
+$("send").onclick=sendChat; $("chatIn").onkeydown=e=>{if(e.key==="Enter")sendChat();};
+
+/* ---------- Jan Aushadhi locator ---------- */
+let map, layer;
+map = L_map();
+function L_map(){ const m=window.L.map("map").setView([20.59,78.96],5);
+  window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(m);
+  layer=window.L.layerGroup().addTo(m); return m; }
+$("findJA").onclick = () => {
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const {latitude:lat, longitude:lon}=pos.coords;
+    map.setView([lat,lon],13); layer.clearLayers();
+    window.L.circleMarker([lat,lon],{radius:8,color:"#2563eb"}).addTo(layer).bindPopup("You");
+    const q=`[out:json][timeout:25];nwr["name"~"jan ?aushadhi|jan ?aushadi|janaushadhi",i](around:7000,${lat},${lon});out center 30;`;
+    try{
+      const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q)});
+      const j=await r.json(); const el=j.elements||[]; let html="";
+      el.forEach(e=>{
+        const la=e.lat??e.center?.lat, lo=e.lon??e.center?.lon; if(la==null) return;
+        const name=e.tags?.name||"Jan Aushadhi Kendra";
+        window.L.marker([la,lo]).addTo(layer).bindPopup(esc(name));
+        html+=`<p>📍 <b>${esc(name)}</b> – <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}">Directions</a></p>`;
+      });
+      $("kList").innerHTML = html || `<p>${T[L].none}</p>`;
+    }catch(err){ $("kList").innerHTML=`<p>${T[L].none}</p>`; }
+  }, ()=>{ $("kList").innerHTML=`<p>${T[L].none}</p>`; });
+};
+
+applyLang();
+</script>
+</body>
+</html>
